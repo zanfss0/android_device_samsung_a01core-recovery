@@ -80,6 +80,8 @@ BOARD_AVB_RECOVERY_ROLLBACK_INDEX_LOCATION := 1
 # TWRP
 # Le a bateria direto de /sys/class/power_supply, como o TWRP que funciona
 TW_USE_LEGACY_BATTERY_SERVICES := true
+# Mantem /data/media protegido em Wipe Data, ja que o padrao e o cartao SD
+RECOVERY_SDCARD_ON_DATA := true
 TW_THEME := portrait_hdpi
 TW_EXTRA_LANGUAGES := false
 TW_DEFAULT_LANGUAGE := pt_BR

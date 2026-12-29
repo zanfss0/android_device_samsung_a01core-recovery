@@ -1,3 +1,8 @@
+# O cartao SD vem primeiro para ser o destino padrao de backups e configuracoes: o
+# armazenamento interno da ROM stock e criptografado e o recovery nao grava nele.
+# Sem cartao, o recovery volta a usar /data/media.
+/external_sd auto  /dev/block/mmcblk1p1 /dev/block/mmcblk1          flags=display="Cartao SD";storage;settingsstorage;wipeingui;removable
+
 # Dinamicas
 /system      ext4  /dev/block/mapper/system   flags=display="System";logical
 /vendor      ext4  /dev/block/mapper/vendor   flags=display="Vendor";logical
@@ -16,7 +21,8 @@
 /data        f2fs  /dev/block/platform/bootdevice/by-name/userdata  flags=display="Data"
 
 # IMEI e rede: fazer backup antes de qualquer teste
-/efs         ext4  /dev/block/platform/bootdevice/by-name/sec_efs   flags=display="EFS";backup=1
+/efs         ext4  /dev/block/platform/bootdevice/by-name/sec_efs   flags=display="EFS (arquivos)"
+/efs_image   emmc  /dev/block/platform/bootdevice/by-name/sec_efs   flags=display="EFS";backup=1
 /efs_mtk     emmc  /dev/block/platform/bootdevice/by-name/efs       flags=display="EFS (MTK)";backup=1
 /nvram       emmc  /dev/block/platform/bootdevice/by-name/nvram     flags=display="NVRAM";backup=1
 /nvdata      emmc  /dev/block/platform/bootdevice/by-name/nvdata    flags=display="NVDATA";backup=1
@@ -25,5 +31,4 @@
 /protect_s   emmc  /dev/block/platform/bootdevice/by-name/protect2  flags=display="Protect 2";backup=1
 
 # Removiveis
-/external_sd auto  /dev/block/mmcblk1p1 /dev/block/mmcblk1          flags=display="Cartao SD";storage;wipeingui;removable
 /usb_otg     auto  /dev/block/sda1 /dev/block/sda                   flags=display="USB OTG";storage;wipeingui;removable
