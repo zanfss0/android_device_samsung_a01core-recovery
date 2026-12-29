@@ -20,6 +20,8 @@ if [ "$1" = "a01core" ] || [ "$FOX_BUILD_DEVICE" = "a01core" ]; then
     # Impede o UPX, que comprimiria ate o init
     export FOX_COMPRESS_EXECUTABLES=nenhum
     export FOX_LOCAL_CALLBACK_SCRIPT="$PWD/device/samsung/a01core/enxugar-ramdisk.sh"
+    # Horario de Brasilia (UTC-3, sem horario de verao); o padrao do OrangeFox e o da Europa Central
+    export OF_DEFAULT_TIMEZONE="BRT3"
     # 720x1480 equivale a 1080x2220
     export OF_SCREEN_H=2220
     export OF_ALLOW_DISABLE_NAVBAR=0
