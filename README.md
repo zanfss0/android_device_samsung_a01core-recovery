@@ -2,7 +2,18 @@
 
 Orange Fox Recovery Project for Samsung Galaxy A01 Core
 
-**Status: alpha 3, unofficial. It boots on a real SM-A013M; all other functions are still being tested.**
+**Status: alpha 3, unofficial.** Tested on one real SM-A013M:
+
+| Function | Alpha 3 |
+|---|---|
+| Boot | Works |
+| Touch, display colours, brightness | Works |
+| microSD card | Works |
+| Reboot to system, recovery and download | Works |
+| Stock Android still boots afterwards | Yes |
+| Battery percentage and clock | Not working correctly |
+| ADB, MTP, Boot and EFS backup | Not tested yet |
+| Restore, ZIP install, Format Data, USB OTG | Not tested yet |
 
 ## Device specifications
 
